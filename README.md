@@ -7,8 +7,8 @@ KI-Assistent, der Fragen zu den Zahlen beantwortet.
 
 | Gerät | So geht's |
 |---|---|
-| **Windows** | [Zahlenblick.exe](https://github.com/TheChickenMC/eurojackpot/releases/latest/download/Zahlenblick.exe) herunterladen und starten – keine Installation nötig |
-| **Android** | [Zahlenblick.apk](https://github.com/TheChickenMC/eurojackpot/releases/latest/download/Zahlenblick.apk) herunterladen und installieren |
+| **Windows** | [Zahlenblick.exe](https://github.com/TheChickenMC/zahlenblick-app/releases/latest/download/Zahlenblick.exe) herunterladen und öffnen – installiert sich ohne Administratorrechte |
+| **Android** | [Zahlenblick.apk](https://github.com/TheChickenMC/zahlenblick-app/releases/latest/download/Zahlenblick.apk) herunterladen und installieren |
 
 Updates kommen von selbst. In diesem Projekt liegen die fertigen Programme (unter „Releases“), nicht der Quelltext.
 

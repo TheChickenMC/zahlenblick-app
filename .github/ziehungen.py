@@ -16,7 +16,7 @@ try:
 except Exception:  # Python unter Windows hat keine Zeitzonen-Daten: dann die EU-Sommerzeitregel von Hand
     BERLIN = None
 BASIS = "https://www.lotto.de/api/stats/entities.eurojackpot/"
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) EuroJackpot-Tabelle/2.0"
+USER_AGENT = "Zahlenblick/Ziehungsabruf (+https://thechickenmc.github.io/zahlenblick/)"
 TAG = re.compile(r'"date"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 ZIEHUNGSDATUM = re.compile(r'"drawDate"\s*:\s*(\d+)')
 ZAHL = re.compile(r'"drawNumber"\s*:\s*(\d+)')
@@ -99,6 +99,13 @@ def main(pfad):
 
     jetzt = int(time.time() * 1000)
     heute = ortsdatum(jetzt)
+    # Sparsam: Ist die letzte faellige Ziehung (Di/Fr) schon da, wird lotto.de gar nicht gefragt.
+    letzte = heute
+    while letzte.weekday() not in (1, 4):
+        letzte -= timedelta(days=1)
+    if letzte.isoformat() in daten:
+        print("Letzte Ziehung", letzte, "ist schon da - nichts zu tun.")
+        return
     jahre = [heute.year - 1, heute.year] if heute.month == 1 else [heute.year]
     neu = 0
     for jahr in jahre:
